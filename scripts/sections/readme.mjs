@@ -1,20 +1,31 @@
 // Genera el README.md del perfil a partir de la config.
-export function readme(cfg, { titles, buttons, socials }) {
+export function readme(cfg, { buttons, socials }) {
   const u = cfg.username;
   const raw = (f) => `https://raw.githubusercontent.com/${u}/${u}/main/${f}`;
   const out = (f) => `https://raw.githubusercontent.com/${u}/${u}/output/${f}`;
-  const pic = (name, alt) => `<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="${raw(`assets/title-${name}-dark.svg`)}" />
-  <source media="(prefers-color-scheme: light)" srcset="${raw(`assets/title-${name}-light.svg`)}" />
-  <img alt="${alt}" src="${raw(`assets/title-${name}-dark.svg`)}" width="100%" />
+  const title = (key, alt) => `<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="${raw(`assets/title-${key}-dark.svg`)}" />
+  <source media="(prefers-color-scheme: light)" srcset="${raw(`assets/title-${key}-light.svg`)}" />
+  <img alt="${alt}" src="${raw(`assets/title-${key}-dark.svg`)}" width="100%" />
 </picture>`;
-  const t = Object.fromEntries(titles.map((x) => [x.key, pic(x.key, x.label)]));
   const nav = buttons.map((b) => `<a href="#${b.anchor}"><img src="${raw(`assets/btn-${b.anchor}.svg`)}" alt="${b.label}" width="24%" /></a>`).join('\n  ');
-  const social = socials.map((s) => `<a href="${s.url}"><img src="${raw(`assets/social-${s.slug}.svg`)}" alt="${s.label}" width="24%" /></a>`).join('\n  ');
+  const contact = socials.length
+    ? `<a id="contacto"></a>
+${title('contact', 'Contacto')}
 
-  return `<!-- Generado por scripts/build.mjs — edita profile.config.mjs y ejecuta "npm run build" -->
 <div align="center">
-  <img src="${raw('assets/header.svg')}" alt="${cfg.logo} — ${cfg.edition}" width="100%" />
+  ${socials.map((s) => `<a href="${s.url}"><img src="${raw(`assets/social-${s.slug}.svg`)}" alt="${s.label}" width="24%" /></a>`).join('\n  ')}
+</div>
+
+<br />
+
+`
+    : '';
+  const skillsAlt = cfg.inventory.map((r) => `${r.label}: ${r.items.map((i) => i[1]).join(', ')}`).join(' | ');
+
+  return `<!-- Generado por scripts/build.mjs: edita profile.config.mjs y ejecuta "npm run build" -->
+<div align="center">
+  <img src="${raw('assets/header.svg')}" alt="${cfg.displayName} — ${cfg.about.role}" width="100%" />
 
   ${nav}
 </div>
@@ -22,34 +33,34 @@ export function readme(cfg, { titles, buttons, socials }) {
 <br />
 
 <a id="sobre-mi"></a>
-${t.about}
+${title('about', 'Sobre mí')}
 
 <div align="center">
-  <img src="${raw('assets/about.svg')}" alt="${cfg.displayName} — ${cfg.about.role}" width="100%" />
+  <img src="${raw('assets/about.svg')}" alt="${cfg.displayName} — ${cfg.about.role}. ${cfg.about.bio}" width="100%" />
 </div>
 
 <br />
 
-<a id="inventario"></a>
-${t.inventory}
+<a id="habilidades"></a>
+${title('skills', 'Habilidades')}
 
 <div align="center">
-  <img src="${raw('assets/inventory.svg')}" alt="Inventario de habilidades: ${cfg.inventory.map((r) => `${r.label}: ${r.items.map((i) => i[1]).join(', ')}`).join(' | ')}" width="88%" />
+  <img src="${raw('assets/inventory.svg')}" alt="Habilidades. ${skillsAlt}" width="88%" />
 </div>
 
 <br />
 
-<a id="jukebox"></a>
-${t.jukebox}
+<a id="especialidades"></a>
+${title('specialties', 'Especialidades')}
 
 <div align="center">
-  <img src="${raw('assets/jukebox.svg')}" alt="Jukebox — Sonando: ${cfg.nowPlaying}" width="100%" />
+  <img src="${raw('assets/specialties.svg')}" alt="Especialidades: ${cfg.discs.map((d) => `${d.title} (${d.subtitle})`).join(', ')}" width="100%" />
 </div>
 
 <br />
 
 <a id="estadisticas"></a>
-${t.stats}
+${title('stats', 'Estadísticas')}
 
 <div align="center">
   <img src="${out('stats.svg')}" alt="Estadísticas de GitHub" width="100%" />
@@ -63,27 +74,6 @@ ${t.stats}
 
 <br />
 
-${t.advancements}
-
-<div align="center">
-  <img src="${raw('assets/advancements.svg')}" alt="Logros" width="100%" />
-</div>
-
-<br />
-
-<a id="contacto"></a>
-${t.contact}
-
-<div align="center">
-  ${social}
-</div>
-
-<br />
-
-<div align="center">
-  <img src="${raw('assets/footer.svg')}" alt="¡Gracias por visitar!" width="100%" />
-  <br />
-  <img src="https://komarev.com/ghpvc/?username=${u}&label=Visitantes&color=55aa33&style=pixel" alt="Visitantes" />
-</div>
+${contact}<img src="${raw('assets/footer.svg')}" alt="" width="100%" />
 `;
 }

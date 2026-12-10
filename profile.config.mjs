@@ -6,21 +6,17 @@
 export default {
   username: 'luisladeuth',
   displayName: 'Luis',
-  /** Texto del logo gigante (estilo título de Minecraft). Recomendado: 6–12 caracteres. */
+  /** Texto del logo gigante de piedra. Recomendado: 6–12 caracteres. */
   logo: 'LUISLADEUTH',
-  /** Línea debajo del logo, como el "JAVA EDITION". */
-  edition: 'FULL STACK & UX/UI EDITION',
-  /** Frases amarillas que rotan (splash text). Máximo ~17 caracteres cada una. */
-  splashes: ['¡Pixel perfect!', '¡Con TypeScript!', '¡Figma → deploy!', '¡Hecho a mano!', '¡Sin bugs (casi)!'],
-  version: 'Full Stack Edition 1.0',
+  /** Línea discreta debajo del logo. Déjala vacía ('') para no mostrar nada. */
+  tagline: 'FULL STACK DEVELOPER · UX/UI DESIGNER',
 
-  /** Tarjeta "Sobre mí" (tooltip de ítem encantado). */
+  /** Tarjeta "Sobre mí". Los textos largos se ajustan solos al ancho. */
   about: {
     role: 'Full Stack Developer & UX/UI Designer',
-    level: 24, // número verde de la barra de experiencia
-    hearts: 10,
-    enchantments: ['Código Limpio V', 'Diseño Centrado en el Usuario IV', 'Arquitectura de APIs III', 'Pixel Perfect X'],
-    attributes: ['+10 Creatividad', '+5 Velocidad de Entrega', '+∞ Café por Hora'],
+    bio: 'Desarrollo productos web de punta a punta: desde la investigación con usuarios y el diseño de interfaces hasta APIs, bases de datos y despliegue.',
+    focusTitle: 'Enfoque',
+    focus: ['Interfaces accesibles y consistentes', 'APIs claras y bien documentadas', 'Sistemas de diseño y prototipado', 'Rendimiento y buenas prácticas'],
   },
 
   /**
@@ -34,40 +30,28 @@ export default {
     { label: 'DevOps', items: [['git', 'Git'], ['github', 'GitHub'], ['docker', 'Docker'], ['linux', 'Linux'], ['aws', 'AWS'], ['vercel', 'Vercel'], ['postman', 'Postman'], ['vscode', 'VS Code']] },
     { label: 'Diseño UX/UI', items: [['figma', 'Figma'], ['ps', 'Photoshop'], ['ai', 'Illustrator'], ['blender', 'Blender'], ['threejs', 'Three.js'], ['sass', 'Sass']] },
   ],
-  /** Barra rápida (tus 9 favoritas). Se recorre con una animación de selección. */
-  hotbar: [['ts', 'TypeScript', 'Lenguaje principal'], ['react', 'React', 'Interfaces'], ['nextjs', 'Next.js', 'Full stack web'], ['nodejs', 'Node.js', 'APIs y servicios'], ['postgres', 'PostgreSQL', 'Datos'], ['tailwind', 'Tailwind CSS', 'Estilos'], ['figma', 'Figma', 'Prototipos UX/UI'], ['docker', 'Docker', 'Contenedores'], ['git', 'Git', 'Control de versiones']],
-  /** Receta de crafteo 3x3 (null = casilla vacía). */
+  /** Barra principal (9 tecnologías). Se recorre con una animación de selección. */
+  hotbar: [['ts', 'TypeScript', 'Lenguaje principal'], ['react', 'React', 'Interfaces'], ['nextjs', 'Next.js', 'Aplicaciones web'], ['nodejs', 'Node.js', 'APIs y servicios'], ['postgres', 'PostgreSQL', 'Datos'], ['tailwind', 'Tailwind CSS', 'Estilos'], ['figma', 'Figma', 'Prototipos UX/UI'], ['docker', 'Docker', 'Contenedores'], ['git', 'Git', 'Control de versiones']],
+  /** Mesa de fabricación 3x3 (null = casilla vacía). */
   crafting: {
     grid: ['figma', 'ts', 'react', 'nodejs', 'express', 'postgres', 'docker', 'git', 'vercel'],
-    result: ['Producto', 'Full Stack'],
-    lines: ['UX/UI + Front', '+ Back + Datos', '+ Deploy ='],
+    result: ['Producto', 'completo'],
+    lines: ['Diseño', '+ Frontend', '+ Backend', '+ Despliegue'],
   },
 
-  /** Jukebox: máximo 4 discos en marcos de ítem. title ≤ 12 y subtitle ≤ 15 caracteres. */
-  nowPlaying: 'luisladeuth - Full Stack Vibes',
+  /** Especialidades: máximo 4 discos en marcos. title ≤ 12 y subtitle ≤ 15 caracteres. */
   discs: [
-    { title: 'frontend.ogg', subtitle: 'React · Next', color: '#55FFFF' },
-    { title: 'backend.ogg', subtitle: 'Node · APIs', color: '#55FF55' },
-    { title: 'ux_ui.ogg', subtitle: 'Figma · UX', color: '#FF55FF' },
-    { title: 'devops.ogg', subtitle: 'Docker · CI', color: '#FFAA00' },
-  ],
-
-  /** Logros (toasts). icon = bloque isométrico; type 'challenge' sale en morado. */
-  advancements: [
-    { title: 'Hola, mundo', desc: 'Primer console.log()', icon: 'grass' },
-    { title: 'Full Stack', desc: 'Del pixel a la base de datos', icon: 'crafting' },
-    { title: 'Ojo de diseñador', desc: 'El usuario siempre primero', icon: 'emerald' },
-    { title: '¡Diamantes!', desc: 'Código que brilla', icon: 'diamond' },
-    { title: 'Cazabugs', desc: 'Debuggear en producción', icon: 'redstone' },
-    { title: 'Deploy en viernes', desc: 'Y nada explotó', icon: 'tnt', type: 'challenge' },
+    { title: 'Frontend', subtitle: 'React · Next', color: '#55FFFF' },
+    { title: 'Backend', subtitle: 'Node · APIs', color: '#55FF55' },
+    { title: 'UX/UI', subtitle: 'Figma · UX', color: '#FF55FF' },
+    { title: 'DevOps', subtitle: 'Docker · CI', color: '#FFAA00' },
   ],
 
   /**
-   * Redes / contacto. Deja `url` vacío para ocultar el botón.
+   * Contacto. Deja `url` vacío para ocultar el botón; si todos están vacíos, la sección no aparece.
    * Ejemplos: 'https://www.linkedin.com/in/tu-usuario', 'mailto:tu@email.com', 'https://tu-portafolio.dev'
    */
   socials: [
-    { label: 'GitHub', url: 'https://github.com/luisladeuth' },
     { label: 'LinkedIn', url: '' },
     { label: 'Portafolio', url: '' },
     { label: 'Email', url: '' },

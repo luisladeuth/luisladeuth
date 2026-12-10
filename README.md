@@ -1,10 +1,10 @@
-<!-- Generado por scripts/build.mjs — edita profile.config.mjs y ejecuta "npm run build" -->
+<!-- Generado por scripts/build.mjs: edita profile.config.mjs y ejecuta "npm run build" -->
 <div align="center">
-  <img src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/header.svg" alt="LUISLADEUTH — FULL STACK & UX/UI EDITION" width="100%" />
+  <img src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/header.svg" alt="Luis — Full Stack Developer & UX/UI Designer" width="100%" />
 
   <a href="#sobre-mi"><img src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/btn-sobre-mi.svg" alt="Sobre mí" width="24%" /></a>
-  <a href="#inventario"><img src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/btn-inventario.svg" alt="Inventario" width="24%" /></a>
-  <a href="#jukebox"><img src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/btn-jukebox.svg" alt="Jukebox" width="24%" /></a>
+  <a href="#habilidades"><img src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/btn-habilidades.svg" alt="Habilidades" width="24%" /></a>
+  <a href="#especialidades"><img src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/btn-especialidades.svg" alt="Especialidades" width="24%" /></a>
   <a href="#estadisticas"><img src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/btn-estadisticas.svg" alt="Estadísticas" width="24%" /></a>
 </div>
 
@@ -18,33 +18,33 @@
 </picture>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/about.svg" alt="Luis — Full Stack Developer & UX/UI Designer" width="100%" />
+  <img src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/about.svg" alt="Luis — Full Stack Developer & UX/UI Designer. Desarrollo productos web de punta a punta: desde la investigación con usuarios y el diseño de interfaces hasta APIs, bases de datos y despliegue." width="100%" />
 </div>
 
 <br />
 
-<a id="inventario"></a>
+<a id="habilidades"></a>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/title-inventory-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/title-inventory-light.svg" />
-  <img alt="Inventario" src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/title-inventory-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/title-skills-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/title-skills-light.svg" />
+  <img alt="Habilidades" src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/title-skills-dark.svg" width="100%" />
 </picture>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/inventory.svg" alt="Inventario de habilidades: Frontend: HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Astro, Tailwind CSS, Vite | Backend: Node.js, Express, NestJS, Python, PHP, Java, GraphQL | Bases de datos: PostgreSQL, MySQL, MongoDB, Redis, Prisma, Firebase, Supabase | DevOps: Git, GitHub, Docker, Linux, AWS, Vercel, Postman, VS Code | Diseño UX/UI: Figma, Photoshop, Illustrator, Blender, Three.js, Sass" width="88%" />
+  <img src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/inventory.svg" alt="Habilidades. Frontend: HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Astro, Tailwind CSS, Vite | Backend: Node.js, Express, NestJS, Python, PHP, Java, GraphQL | Bases de datos: PostgreSQL, MySQL, MongoDB, Redis, Prisma, Firebase, Supabase | DevOps: Git, GitHub, Docker, Linux, AWS, Vercel, Postman, VS Code | Diseño UX/UI: Figma, Photoshop, Illustrator, Blender, Three.js, Sass" width="88%" />
 </div>
 
 <br />
 
-<a id="jukebox"></a>
+<a id="especialidades"></a>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/title-jukebox-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/title-jukebox-light.svg" />
-  <img alt="Jukebox" src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/title-jukebox-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/title-specialties-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/title-specialties-light.svg" />
+  <img alt="Especialidades" src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/title-specialties-dark.svg" width="100%" />
 </picture>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/jukebox.svg" alt="Jukebox — Sonando: luisladeuth - Full Stack Vibes" width="100%" />
+  <img src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/specialties.svg" alt="Especialidades: Frontend (React · Next), Backend (Node · APIs), UX/UI (Figma · UX), DevOps (Docker · CI)" width="100%" />
 </div>
 
 <br />
@@ -68,33 +68,4 @@
 
 <br />
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/title-advancements-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/title-advancements-light.svg" />
-  <img alt="Logros" src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/title-advancements-dark.svg" width="100%" />
-</picture>
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/advancements.svg" alt="Logros" width="100%" />
-</div>
-
-<br />
-
-<a id="contacto"></a>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/title-contact-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/title-contact-light.svg" />
-  <img alt="Contacto" src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/title-contact-dark.svg" width="100%" />
-</picture>
-
-<div align="center">
-  <a href="https://github.com/luisladeuth"><img src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/social-github.svg" alt="GitHub" width="24%" /></a>
-</div>
-
-<br />
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/footer.svg" alt="¡Gracias por visitar!" width="100%" />
-  <br />
-  <img src="https://komarev.com/ghpvc/?username=luisladeuth&label=Visitantes&color=55aa33&style=pixel" alt="Visitantes" />
-</div>
+<img src="https://raw.githubusercontent.com/luisladeuth/luisladeuth/main/assets/footer.svg" alt="" width="100%" />

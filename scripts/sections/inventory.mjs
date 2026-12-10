@@ -52,7 +52,7 @@ export async function inventory(cfg) {
   const slotsX = PAD + LABEL;
 
   // --- crafteo
-  doc.add(label('Crafteo', PAD, PAD + 18, 3));
+  doc.add(label('Fabricación', PAD, PAD + 18, 3));
   cfg.crafting.lines.forEach((l, i) => doc.add(label(l, PAD, top + 28 + i * 26, 2.2)));
   [].concat(cfg.crafting.result).forEach((l, i) => doc.add(text(doc, l, { x: PAD, y: top + 34 + (cfg.crafting.lines.length + i) * 26, px: 2.2, fill: '#7a2fc4', shadow: false })));
   for (let i = 0; i < 9; i++) {
@@ -72,15 +72,6 @@ export async function inventory(cfg) {
   doc.css('.gl{animation:gl 3s linear infinite}@keyframes gl{from{transform:translate(-60px,-60px)}to{transform:translate(60px,60px)}}');
   const ix = rx + 5 * g, iy = ry + 5 * g;
   doc.add(`<g transform="translate(${ix} ${iy})"><use href="#${prodId}"/><g mask="url(#glintMask)"><rect class="gl" x="-48" y="-48" width="144" height="144" fill="url(#glint)"/></g></g>`);
-  doc.add(text(doc, '1', { x: rx + rs - 2 * g, y: ry + rs - 2 * g, px: 2, fill: '#fff', anchor: 'end' }));
-  // tooltip del producto
-  const ptx = rx + rs + 12, ptw = W - PAD - ptx;
-  if (ptw > 170) {
-    doc.add(tooltip(doc, ptx, ry - 8, ptw, 86, 2));
-    doc.add(text(doc, 'Producto', { x: ptx + 12, y: ry + 20, px: 2.2, fill: MC.aqua }));
-    doc.add(text(doc, 'Full Stack', { x: ptx + 12, y: ry + 44, px: 2.2, fill: MC.aqua }));
-    doc.add(text(doc, 'Épico', { x: ptx + 12, y: ry + 68, px: 2, fill: MC.purple }));
-  }
 
   // --- inventario
   doc.add(label('Inventario', PAD, invTop - 14, 3));
@@ -95,7 +86,7 @@ export async function inventory(cfg) {
   }
 
   // --- barra rápida con selección animada
-  doc.add(label('Favoritas', PAD, hotTop + S / 2 + 9));
+  doc.add(label('Principal', PAD, hotTop + S / 2 + 9));
   const hb = cfg.hotbar.slice(0, 9);
   for (let c = 0; c < 9; c++) {
     doc.add(slot(slotsX + c * S, hotTop, g));

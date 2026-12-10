@@ -1,122 +1,149 @@
 // Texturas 16x16 procedurales inspiradas en Minecraft (originales, generadas con semilla) + bloques isométricos.
+// Se usan capas de ruido suave (value noise) cíclico para que las manchas y vetas se vean naturales y las texturas encajen sin costuras.
 import { rng, pick, shade, mix, n } from './core.mjs';
 
 const S = 16;
 const grid = (fill) => Array.from({ length: S }, (_, y) => Array.from({ length: S }, (_, x) => (typeof fill === 'function' ? fill(x, y) : fill)));
-const noise = (seed, pal, weights) => {
-  const r = rng(seed);
-  const w = weights || pal.map(() => 1);
-  const tot = w.reduce((a, b) => a + b, 0);
-  return grid(() => {
-    let v = r() * tot;
-    for (let i = 0; i < pal.length; i++) { v -= w[i]; if (v <= 0) return pal[i]; }
-    return pal[0];
-  });
-};
-const blobs = (t, seed, colors, count = 5, size = 3) => {
-  const r = rng(seed);
-  for (let k = 0; k < count; k++) {
-    const cx = 1 + Math.floor(r() * 13), cy = 1 + Math.floor(r() * 13);
-    for (let i = 0; i < size + 1; i++) {
-      const x = cx + Math.floor(r() * 3) - 1, y = cy + Math.floor(r() * 3) - 1;
-      if (x >= 0 && x < S && y >= 0 && y < S) t[y][x] = colors[i % colors.length];
-    }
-    t[cy][cx] = colors[0];
-  }
-  return t;
-};
 
-const P = {
-  grass: ['#5f9e35', '#6bb33d', '#58902f', '#7cc24c', '#4c7f28'],
-  dirt: ['#86603f', '#79563a', '#966c49', '#6b4a31', '#a07a58'],
-  stone: ['#7f7f7f', '#767676', '#888888', '#6e6e6e', '#929292'],
-  deep: ['#4a4a52', '#43434a', '#55555d', '#3b3b42', '#5e5e66'],
-  bedrock: ['#3a3a3a', '#575757', '#1f1f1f', '#777777', '#2c2c2c'],
-  plank: ['#a88454', '#b4905d', '#9a7748', '#8a6a3e'],
-  log: ['#6b5232', '#5a4429', '#7a5e3a', '#4a3820'],
-  leaves: ['#3f7a1f', '#4b8f27', '#356a18', '#5aa230', '#2b5713'],
+/** Ruido suave cíclico en 16x16. cx, cy = tamaño de celda (divisores de 16). */
+function vnoise(r, cx, cy) {
+  const gx = S / cx, gy = S / cy;
+  const g = Array.from({ length: gy }, () => Array.from({ length: gx }, () => r()));
+  const s = (t) => t * t * (3 - 2 * t);
+  return (x, y) => {
+    const fx = x / cx, fy = y / cy, x0 = Math.floor(fx), y0 = Math.floor(fy);
+    const u = s(fx - x0), v = s(fy - y0);
+    const a = g[y0 % gy][x0 % gx], b = g[y0 % gy][(x0 + 1) % gx], c = g[(y0 + 1) % gy][x0 % gx], d = g[(y0 + 1) % gy][(x0 + 1) % gx];
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  };
+}
+
+/**
+ * Textura por capas de ruido + ruido blanco, ecualizada por percentil sobre una paleta ordenada de oscuro a claro.
+ * layers: [[cx, cy, peso], ...]
+ */
+function layered(seed, pal, weights, layers, white = 0.4) {
+  const r = rng(seed);
+  const fns = layers.map(([cx, cy, w]) => [vnoise(r, cx, cy), w]);
+  const vals = [];
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) vals.push({ x, y, v: fns.reduce((s, [f, w]) => s + f(x, y) * w, 0) + r() * white });
+  const sorted = [...vals].sort((a, b) => a.v - b.v);
+  const tot = weights.reduce((a, b) => a + b, 0);
+  const t = grid(null);
+  sorted.forEach((p, i) => {
+    let acc = 0, k = 0;
+    const q = (i / sorted.length) * tot;
+    while (k < pal.length - 1 && q >= acc + weights[k]) acc += weights[k++];
+    t[p.y][p.x] = pal[k];
+  });
+  return t;
+}
+
+export const P = {
+  grass: ['#477023', '#55852a', '#639732', '#71a73a', '#82b547'],
+  dirt: ['#4d3322', '#62432c', '#735036', '#855e40', '#96704f'],
+  stone: ['#5d5d5d', '#6b6b6b', '#787878', '#848484', '#929292'],
+  deep: ['#36363c', '#414148', '#4c4c54', '#57575f', '#64646c'],
+  bedrock: ['#181818', '#333333', '#4e4e4e', '#6b6b6b', '#8a8a8a'],
+  leaves: ['#1d3a0c', '#2c5414', '#3a6a1d', '#4a8126', '#5c9830'],
+  log: ['#40301b', '#4f3c22', '#5e4829', '#6d5531', '#7d6239'],
+  plank: ['#7a5f36', '#8f7043', '#a0804d', '#b08d57', '#bf9a61'],
 };
 
 const T = {};
-T.grass_top = () => noise('gt', P.grass, [4, 3, 3, 1, 1]);
-T.dirt = () => noise('dirt', P.dirt, [5, 3, 2, 2, 1]);
+T.grass_top = () => layered('grass', P.grass, [1, 3, 4, 3, 1], [[4, 4, 0.6], [2, 2, 0.4]], 0.55);
+T.dirt = () => {
+  const t = layered('dirt', P.dirt, [1, 3, 4, 3, 1], [[4, 4, 0.45], [2, 2, 0.35]], 0.6);
+  const r = rng('pebbles');
+  for (let k = 0; k < 7; k++) { const x = Math.floor(r() * S), y = Math.floor(r() * S); t[y][x] = '#a5805e'; if (x + 1 < S) t[y][x + 1] = P.dirt[4]; }
+  for (let k = 0; k < 4; k++) t[Math.floor(r() * S)][Math.floor(r() * S)] = '#3f2a1c';
+  return t;
+};
 T.grass_side = () => {
-  const t = T.dirt(); const r = rng('gs');
+  const t = T.dirt().map((row) => [...row]);
+  const r = rng('grass-side');
+  const edge = vnoise(r, 4, 16);
   for (let x = 0; x < S; x++) {
-    const depth = 3 + Math.floor(r() * 3) - (r() < 0.25 ? 1 : 0);
-    for (let y = 0; y < depth; y++) t[y][x] = pick(r, P.grass.slice(0, 4));
-    if (r() < 0.3) t[depth][x] = P.grass[4];
+    let depth = 2 + Math.round(edge(x, 0) * 2.4);
+    if (r() < 0.18) depth += 1 + Math.floor(r() * 2); // pequeñas "gotas" de pasto
+    for (let y = 0; y < depth; y++) t[y][x] = y === 0 ? pick(r, P.grass.slice(2)) : y === depth - 1 ? P.grass[0] : pick(r, P.grass.slice(1, 4));
   }
   return t;
 };
-T.stone = () => {
-  const t = noise('stone', P.stone, [5, 3, 2, 2, 1]); const r = rng('st2');
-  for (let k = 0; k < 4; k++) { const x = Math.floor(r() * 13), y = Math.floor(r() * 16); for (let i = 0; i < 3; i++) t[y][x + i] = '#666666'; }
-  return t;
-};
-T.cobble = () => {
-  const t = grid('#7a7a7a'); const r = rng('cob');
-  const pal = ['#8f8f8f', '#9e9e9e', '#7c7c7c', '#6a6a6a'];
-  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-    const cell = (Math.floor((x + (Math.floor(y / 4) % 2) * 2) / 4) * 7 + Math.floor(y / 4) * 3) % 4;
-    t[y][x] = (x + (Math.floor(y / 4) % 2) * 2) % 4 === 0 || y % 4 === 0 ? '#4f4f4f' : r() < 0.25 ? pal[(cell + 1) % 4] : pal[cell];
+T.stone = () => layered('stone', P.stone, [1, 3, 4, 3, 1], [[8, 2, 0.55], [4, 1, 0.3]], 0.45);
+T.deepslate = () => layered('deep', P.deep, [1, 3, 4, 3, 1], [[16, 2, 0.6], [4, 1, 0.35]], 0.3);
+T.bedrock = () => layered('bedrock', P.bedrock, [2, 3, 3, 2, 1], [[2, 2, 0.6], [4, 4, 0.3]], 0.6);
+
+/** Mineral: vetas de 3-5 píxeles con brillo arriba-izquierda y sombra abajo-derecha. */
+const SHAPES = [[[0, 0], [1, 0], [0, 1], [1, 1]], [[1, 0], [0, 1], [1, 1], [2, 1]], [[0, 0], [1, 0], [2, 0], [1, 1]], [[0, 0], [1, 0], [1, 1], [2, 1]], [[0, 0], [0, 1], [1, 1], [1, 2]], [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2]]];
+const ore = (seed, base, [light, main, dark]) => () => {
+  const t = T[base]().map((row) => [...row]);
+  const r = rng(seed);
+  const spots = [[1, 1], [9, 2], [4, 6], [11, 8], [2, 11], [8, 12]];
+  for (const [sx, sy] of spots) {
+    if (r() < 0.12) continue;
+    const ox = Math.min(13, sx + Math.floor(r() * 3)), oy = Math.min(13, sy + Math.floor(r() * 2));
+    const shape = pick(r, SHAPES);
+    const has = (x, y) => shape.some(([a, b]) => a === x && b === y);
+    for (const [x, y] of shape) {
+      const X = ox + x, Y = oy + y;
+      if (!has(x + 1, y) && !has(x, y + 1) && X + 1 < S && Y + 1 < S) t[Y + 1][X + 1] = shade(t[Y + 1][X + 1], 0.7);
+      t[Y][X] = !has(x, y - 1) && !has(x - 1, y) ? light : !has(x, y + 1) || !has(x + 1, y) ? dark : main;
+    }
   }
   return t;
 };
-T.deepslate = () => {
-  const t = noise('deep', P.deep, [5, 3, 2, 2, 1]);
-  for (let y = 3; y < S; y += 5) for (let x = 0; x < S; x++) if ((x + y) % 5) t[y][x] = '#36363c';
-  return t;
-};
-T.bedrock = () => noise('bed', P.bedrock, [3, 3, 3, 1, 2]);
-const ore = (name, base, cols) => () => blobs(T[base](), name, cols, 5, 3);
-T.coal_ore = ore('coal', 'stone', ['#2a2a2a', '#3d3d3d', '#151515']);
-T.iron_ore = ore('iron', 'stone', ['#d8af93', '#e8c8b0', '#af8e77']);
-T.gold_ore = ore('gold', 'stone', ['#fcee4b', '#fffaa8', '#e0a91f']);
-T.diamond_ore = ore('diamond', 'stone', ['#5decf5', '#d5fffb', '#1aaeb8']);
-T.emerald_ore = ore('emerald', 'stone', ['#17dd62', '#87ffb4', '#009a2c']);
-T.redstone_ore = ore('redstone', 'stone', ['#ff0000', '#ff6b6b', '#aa0000']);
-T.lapis_ore = ore('lapis', 'stone', ['#1c4fd0', '#5a86f0', '#10308a']);
-T.deep_diamond_ore = ore('ddiamond', 'deepslate', ['#5decf5', '#d5fffb', '#1aaeb8']);
-T.deep_gold_ore = ore('dgold', 'deepslate', ['#fcee4b', '#fffaa8', '#e0a91f']);
-T.deep_redstone_ore = ore('dred', 'deepslate', ['#ff0000', '#ff6b6b', '#aa0000']);
+T.coal_ore = ore('coal', 'stone', ['#4a4a4a', '#2b2b2b', '#161616']);
+T.iron_ore = ore('iron', 'stone', ['#f1d2b9', '#d8af93', '#a8826a']);
+T.gold_ore = ore('gold', 'stone', ['#fff6a0', '#f4d43a', '#c08a17']);
+T.diamond_ore = ore('diamond', 'stone', ['#d9fffb', '#5decf5', '#1a9ba5']);
+T.emerald_ore = ore('emerald', 'stone', ['#9bffc3', '#17dd62', '#007a26']);
+T.redstone_ore = ore('redstone', 'stone', ['#ff8080', '#e31b1b', '#8a0000']);
+T.lapis_ore = ore('lapis', 'stone', ['#7ea2ff', '#2456d6', '#122f80']);
+T.deep_diamond_ore = ore('ddiamond', 'deepslate', ['#d9fffb', '#5decf5', '#1a9ba5']);
+T.deep_gold_ore = ore('dgold', 'deepslate', ['#fff6a0', '#f4d43a', '#c08a17']);
+T.deep_redstone_ore = ore('dred', 'deepslate', ['#ff8080', '#e31b1b', '#8a0000']);
+
 const block = (seed, base) => () => {
   const r = rng(seed);
+  const f = vnoise(r, 4, 4);
   return grid((x, y) => {
-    if (x === 0 || y === 0) return shade(base, 1.25);
-    if (x === S - 1 || y === S - 1) return shade(base, 0.7);
-    return shade(base, 0.92 + r() * 0.16);
+    if (x === 0 || y === 0) return shade(base, 1.22);
+    if (x === S - 1 || y === S - 1) return shade(base, 0.72);
+    if (x === 1 || y === 1) return shade(base, 1.08);
+    return shade(base, 0.9 + f(x, y) * 0.14 + r() * 0.05);
   });
 };
-T.gold_block = block('gb', '#f6d23a');
+T.gold_block = block('gb', '#f2cd37');
 T.diamond_block = block('db', '#4fdbe0');
 T.emerald_block = block('eb', '#2ccf62');
+
 T.oak_planks = () => {
   const r = rng('plank');
+  const grain = vnoise(r, 8, 1);
+  const tones = [2, 3, 2, 3];
   return grid((x, y) => {
-    if (y % 4 === 3) return '#6b5230';
-    const off = (Math.floor(y / 4) % 2) * 8;
-    if ((x + off) % 16 === 0 && y % 4 !== 3) return '#7d6038';
-    return r() < 0.2 ? pick(r, P.plank) : P.plank[(Math.floor(y / 4) + (x > 7 ? 1 : 0)) % 2];
+    const board = Math.floor(y / 4);
+    if (y % 4 === 3) return P.plank[0];
+    const seam = [6, 14, 2, 10][board];
+    if (x === seam) return P.plank[0];
+    const v = grain(x, y) + r() * 0.25;
+    return P.plank[Math.max(1, Math.min(4, tones[board] + (v > 0.85 ? 1 : v < 0.35 ? -1 : 0)))];
   });
 };
 T.oak_log = () => {
-  const r = rng('log');
-  return grid((x) => (x % 4 === 1 ? P.log[3] : r() < 0.3 ? pick(r, P.log) : P.log[x % 2]));
+  const t = layered('log', P.log, [2, 3, 4, 3, 1], [[2, 8, 0.7], [1, 4, 0.3]], 0.25);
+  return t;
 };
 T.oak_log_top = () => {
   const r = rng('logt');
   return grid((x, y) => {
     if (x === 0 || y === 0 || x === 15 || y === 15) return P.log[1];
     const d = Math.max(Math.abs(x - 7.5), Math.abs(y - 7.5));
-    return Math.floor(d) % 2 ? '#b8945f' : r() < 0.5 ? '#a88454' : '#9a7748';
+    return Math.floor(d) % 2 ? P.plank[4] : r() < 0.5 ? P.plank[3] : P.plank[2];
   });
 };
-T.leaves = () => {
-  const t = noise('leaf', P.leaves, [3, 3, 2, 1, 1]); const r = rng('lh');
-  for (let k = 0; k < 18; k++) t[Math.floor(r() * 16)][Math.floor(r() * 16)] = '#1f3f0d';
-  return t;
-};
+T.leaves = () => layered('leaves', P.leaves, [2, 3, 4, 3, 1], [[2, 2, 0.6], [4, 4, 0.3]], 0.5);
 T.crafting_top = () => {
   const t = T.oak_planks();
   for (let i = 0; i < S; i++) { t[0][i] = t[15][i] = t[i][0] = t[i][15] = '#5a4128'; }
