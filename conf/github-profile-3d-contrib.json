@@ -1,0 +1,736 @@
+[
+  {
+    "type": "bitmap",
+    "growingAnimation": true,
+    "contribPatterns": [
+      {
+        "top": {
+          "width": 16,
+          "bitmap": [
+            "0x9fc4",
+            "0x669b",
+            "0xe7de",
+            "0x9d2e",
+            "0x9ef9",
+            "0x63f2",
+            "0x7fbf",
+            "0x594a",
+            "0x753f",
+            "0xe50b",
+            "0x7f6b",
+            "0x8c5f",
+            "0x72bd",
+            "0xe5b5",
+            "0xfe46",
+            "0xfdf9"
+          ],
+          "backgroundColor": "#6bb33d",
+          "foregroundColor": "#4c7f28"
+        },
+        "left": {
+          "width": 16,
+          "bitmap": [
+            "0xffff",
+            "0xffff",
+            "0xffff",
+            "0xdf4f",
+            "0x820b",
+            "0x8000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000"
+          ],
+          "backgroundColor": "#79563a",
+          "foregroundColor": "#58902f"
+        },
+        "right": {
+          "width": 16,
+          "bitmap": [
+            "0xffff",
+            "0xffff",
+            "0xffff",
+            "0xdf4f",
+            "0x820b",
+            "0x8000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000"
+          ],
+          "backgroundColor": "#5f432d",
+          "foregroundColor": "#4c7f28"
+        }
+      },
+      {
+        "top": {
+          "width": 16,
+          "bitmap": [
+            "0x0000",
+            "0x0000",
+            "0x3000",
+            "0x6000",
+            "0x0000",
+            "0x0000",
+            "0x0004",
+            "0x000c",
+            "0x0008",
+            "0x0000",
+            "0x0000",
+            "0x1008",
+            "0x300c",
+            "0x0802",
+            "0x0000",
+            "0x0000"
+          ],
+          "backgroundColor": "#7f7f7f",
+          "foregroundColor": "#d8af93"
+        },
+        "left": {
+          "width": 16,
+          "bitmap": [
+            "0x0000",
+            "0x0000",
+            "0x3000",
+            "0x6000",
+            "0x0000",
+            "0x0000",
+            "0x0004",
+            "0x000c",
+            "0x0008",
+            "0x0000",
+            "0x0000",
+            "0x1008",
+            "0x300c",
+            "0x0802",
+            "0x0000",
+            "0x0000"
+          ],
+          "backgroundColor": "#5f5f5f",
+          "foregroundColor": "#d8af93"
+        },
+        "right": {
+          "width": 16,
+          "bitmap": [
+            "0x0000",
+            "0x0000",
+            "0x3000",
+            "0x6000",
+            "0x0000",
+            "0x0000",
+            "0x0004",
+            "0x000c",
+            "0x0008",
+            "0x0000",
+            "0x0000",
+            "0x1008",
+            "0x300c",
+            "0x0802",
+            "0x0000",
+            "0x0000"
+          ],
+          "backgroundColor": "#4a4a4a",
+          "foregroundColor": "#d8af93"
+        }
+      },
+      {
+        "top": {
+          "width": 16,
+          "bitmap": [
+            "0x0000",
+            "0x0000",
+            "0x0400",
+            "0x0c00",
+            "0x1000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x1400",
+            "0x7800",
+            "0xc802",
+            "0x8004",
+            "0x0006",
+            "0x0000"
+          ],
+          "backgroundColor": "#7f7f7f",
+          "foregroundColor": "#fcee4b"
+        },
+        "left": {
+          "width": 16,
+          "bitmap": [
+            "0x0000",
+            "0x0000",
+            "0x0400",
+            "0x0c00",
+            "0x1000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x1400",
+            "0x7800",
+            "0xc802",
+            "0x8004",
+            "0x0006",
+            "0x0000"
+          ],
+          "backgroundColor": "#5f5f5f",
+          "foregroundColor": "#fcee4b"
+        },
+        "right": {
+          "width": 16,
+          "bitmap": [
+            "0x0000",
+            "0x0000",
+            "0x0400",
+            "0x0c00",
+            "0x1000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x1400",
+            "0x7800",
+            "0xc802",
+            "0x8004",
+            "0x0006",
+            "0x0000"
+          ],
+          "backgroundColor": "#4a4a4a",
+          "foregroundColor": "#fcee4b"
+        }
+      },
+      {
+        "top": {
+          "width": 16,
+          "bitmap": [
+            "0x0400",
+            "0x0400",
+            "0x0600",
+            "0x0000",
+            "0x0008",
+            "0x0018",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0068",
+            "0x00f4",
+            "0x0024",
+            "0x0008",
+            "0x0000",
+            "0x0000",
+            "0x0000"
+          ],
+          "backgroundColor": "#7f7f7f",
+          "foregroundColor": "#5decf5"
+        },
+        "left": {
+          "width": 16,
+          "bitmap": [
+            "0x0400",
+            "0x0400",
+            "0x0600",
+            "0x0000",
+            "0x0008",
+            "0x0018",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0068",
+            "0x00f4",
+            "0x0024",
+            "0x0008",
+            "0x0000",
+            "0x0000",
+            "0x0000"
+          ],
+          "backgroundColor": "#5f5f5f",
+          "foregroundColor": "#5decf5"
+        },
+        "right": {
+          "width": 16,
+          "bitmap": [
+            "0x0400",
+            "0x0400",
+            "0x0600",
+            "0x0000",
+            "0x0008",
+            "0x0018",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0068",
+            "0x00f4",
+            "0x0024",
+            "0x0008",
+            "0x0000",
+            "0x0000",
+            "0x0000"
+          ],
+          "backgroundColor": "#4a4a4a",
+          "foregroundColor": "#5decf5"
+        }
+      },
+      {
+        "top": {
+          "width": 16,
+          "bitmap": [
+            "0x0000",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x7fff"
+          ],
+          "backgroundColor": "#2ccf62",
+          "foregroundColor": "#17994a"
+        },
+        "left": {
+          "width": 16,
+          "bitmap": [
+            "0x0000",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x7fff"
+          ],
+          "backgroundColor": "#22a84f",
+          "foregroundColor": "#127a3a"
+        },
+        "right": {
+          "width": 16,
+          "bitmap": [
+            "0x0000",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x7fff"
+          ],
+          "backgroundColor": "#1b8a40",
+          "foregroundColor": "#0e632f"
+        }
+      }
+    ],
+    "radarColor": "#55FF55",
+    "fileName": "minecraft-night.svg",
+    "backgroundColor": "#0d1117",
+    "foregroundColor": "#e6edf3",
+    "strongColor": "#FFFF55",
+    "weakColor": "#8b949e"
+  },
+  {
+    "type": "bitmap",
+    "growingAnimation": true,
+    "contribPatterns": [
+      {
+        "top": {
+          "width": 16,
+          "bitmap": [
+            "0x9fc4",
+            "0x669b",
+            "0xe7de",
+            "0x9d2e",
+            "0x9ef9",
+            "0x63f2",
+            "0x7fbf",
+            "0x594a",
+            "0x753f",
+            "0xe50b",
+            "0x7f6b",
+            "0x8c5f",
+            "0x72bd",
+            "0xe5b5",
+            "0xfe46",
+            "0xfdf9"
+          ],
+          "backgroundColor": "#6bb33d",
+          "foregroundColor": "#4c7f28"
+        },
+        "left": {
+          "width": 16,
+          "bitmap": [
+            "0xffff",
+            "0xffff",
+            "0xffff",
+            "0xdf4f",
+            "0x820b",
+            "0x8000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000"
+          ],
+          "backgroundColor": "#79563a",
+          "foregroundColor": "#58902f"
+        },
+        "right": {
+          "width": 16,
+          "bitmap": [
+            "0xffff",
+            "0xffff",
+            "0xffff",
+            "0xdf4f",
+            "0x820b",
+            "0x8000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000"
+          ],
+          "backgroundColor": "#5f432d",
+          "foregroundColor": "#4c7f28"
+        }
+      },
+      {
+        "top": {
+          "width": 16,
+          "bitmap": [
+            "0x0000",
+            "0x0000",
+            "0x3000",
+            "0x6000",
+            "0x0000",
+            "0x0000",
+            "0x0004",
+            "0x000c",
+            "0x0008",
+            "0x0000",
+            "0x0000",
+            "0x1008",
+            "0x300c",
+            "0x0802",
+            "0x0000",
+            "0x0000"
+          ],
+          "backgroundColor": "#7f7f7f",
+          "foregroundColor": "#d8af93"
+        },
+        "left": {
+          "width": 16,
+          "bitmap": [
+            "0x0000",
+            "0x0000",
+            "0x3000",
+            "0x6000",
+            "0x0000",
+            "0x0000",
+            "0x0004",
+            "0x000c",
+            "0x0008",
+            "0x0000",
+            "0x0000",
+            "0x1008",
+            "0x300c",
+            "0x0802",
+            "0x0000",
+            "0x0000"
+          ],
+          "backgroundColor": "#5f5f5f",
+          "foregroundColor": "#d8af93"
+        },
+        "right": {
+          "width": 16,
+          "bitmap": [
+            "0x0000",
+            "0x0000",
+            "0x3000",
+            "0x6000",
+            "0x0000",
+            "0x0000",
+            "0x0004",
+            "0x000c",
+            "0x0008",
+            "0x0000",
+            "0x0000",
+            "0x1008",
+            "0x300c",
+            "0x0802",
+            "0x0000",
+            "0x0000"
+          ],
+          "backgroundColor": "#4a4a4a",
+          "foregroundColor": "#d8af93"
+        }
+      },
+      {
+        "top": {
+          "width": 16,
+          "bitmap": [
+            "0x0000",
+            "0x0000",
+            "0x0400",
+            "0x0c00",
+            "0x1000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x1400",
+            "0x7800",
+            "0xc802",
+            "0x8004",
+            "0x0006",
+            "0x0000"
+          ],
+          "backgroundColor": "#7f7f7f",
+          "foregroundColor": "#fcee4b"
+        },
+        "left": {
+          "width": 16,
+          "bitmap": [
+            "0x0000",
+            "0x0000",
+            "0x0400",
+            "0x0c00",
+            "0x1000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x1400",
+            "0x7800",
+            "0xc802",
+            "0x8004",
+            "0x0006",
+            "0x0000"
+          ],
+          "backgroundColor": "#5f5f5f",
+          "foregroundColor": "#fcee4b"
+        },
+        "right": {
+          "width": 16,
+          "bitmap": [
+            "0x0000",
+            "0x0000",
+            "0x0400",
+            "0x0c00",
+            "0x1000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x1400",
+            "0x7800",
+            "0xc802",
+            "0x8004",
+            "0x0006",
+            "0x0000"
+          ],
+          "backgroundColor": "#4a4a4a",
+          "foregroundColor": "#fcee4b"
+        }
+      },
+      {
+        "top": {
+          "width": 16,
+          "bitmap": [
+            "0x0400",
+            "0x0400",
+            "0x0600",
+            "0x0000",
+            "0x0008",
+            "0x0018",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0068",
+            "0x00f4",
+            "0x0024",
+            "0x0008",
+            "0x0000",
+            "0x0000",
+            "0x0000"
+          ],
+          "backgroundColor": "#7f7f7f",
+          "foregroundColor": "#5decf5"
+        },
+        "left": {
+          "width": 16,
+          "bitmap": [
+            "0x0400",
+            "0x0400",
+            "0x0600",
+            "0x0000",
+            "0x0008",
+            "0x0018",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0068",
+            "0x00f4",
+            "0x0024",
+            "0x0008",
+            "0x0000",
+            "0x0000",
+            "0x0000"
+          ],
+          "backgroundColor": "#5f5f5f",
+          "foregroundColor": "#5decf5"
+        },
+        "right": {
+          "width": 16,
+          "bitmap": [
+            "0x0400",
+            "0x0400",
+            "0x0600",
+            "0x0000",
+            "0x0008",
+            "0x0018",
+            "0x0000",
+            "0x0000",
+            "0x0000",
+            "0x0068",
+            "0x00f4",
+            "0x0024",
+            "0x0008",
+            "0x0000",
+            "0x0000",
+            "0x0000"
+          ],
+          "backgroundColor": "#4a4a4a",
+          "foregroundColor": "#5decf5"
+        }
+      },
+      {
+        "top": {
+          "width": 16,
+          "bitmap": [
+            "0x0000",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x7fff"
+          ],
+          "backgroundColor": "#2ccf62",
+          "foregroundColor": "#17994a"
+        },
+        "left": {
+          "width": 16,
+          "bitmap": [
+            "0x0000",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x7fff"
+          ],
+          "backgroundColor": "#22a84f",
+          "foregroundColor": "#127a3a"
+        },
+        "right": {
+          "width": 16,
+          "bitmap": [
+            "0x0000",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x0001",
+            "0x7fff"
+          ],
+          "backgroundColor": "#1b8a40",
+          "foregroundColor": "#0e632f"
+        }
+      }
+    ],
+    "radarColor": "#55FF55",
+    "fileName": "minecraft-day.svg",
+    "backgroundColor": "#ffffff",
+    "foregroundColor": "#1f2328",
+    "strongColor": "#bf8700",
+    "weakColor": "#57606a"
+  }
+]

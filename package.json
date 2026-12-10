@@ -1,0 +1,17 @@
+{
+  "name": "luisladeuth",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Perfil de GitHub con temática de Minecraft: SVGs pixelados generados por código.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "stats": "node scripts/stats.mjs",
+    "icons": "node scripts/icons.mjs",
+    "preview": "node scripts/build.mjs && node scripts/stats.mjs && node scripts/preview.mjs --static"
+  },
+  "devDependencies": {
+    "opentype.js": "^2.0.1",
+    "sharp": "^0.35.6"
+  }
+}
